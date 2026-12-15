@@ -28,7 +28,9 @@ class LogSendingEmailListener
                 $this->saveRecipients($email, $message);
                 $this->saveContent($email, $message);
                 $this->saveTags($email, $message);
-            });
+            })
+                ->onConnection(config('mailspy.queue_connection'))
+                ->onQueue(config('mailspy.queue'));
         } catch (\Exception $e) {
             report($e);
         }

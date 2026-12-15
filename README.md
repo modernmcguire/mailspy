@@ -38,6 +38,17 @@ php artisan vendor:publish --tag="mailspy-config"
 
 Nothing to do here! Simply install the package and we will start tracking outgoing email saving the results to your database.
 
+## Queue
+
+MailSpy saves recipients, content and tags, and marks emails as sent, from queued jobs. By default they run on your app's default queue connection and queue. To send them somewhere else, set these in `config/mailspy.php` (or the matching env vars):
+
+```php
+'queue_connection' => env('MAILSPY_QUEUE_CONNECTION', null), // e.g. 'redis'
+'queue' => env('MAILSPY_QUEUE', null), // e.g. 'low'
+```
+
+If you published the config before this option existed, add both keys to your copy, or set `MAILSPY_QUEUE` / `MAILSPY_QUEUE_CONNECTION` in your `.env`.
+
 ## Events
 
 MailSpy listens for the MessageSending and MessageSent events.

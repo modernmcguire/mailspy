@@ -34,4 +34,20 @@ class LogSentEmailListener implements ShouldQueue
     }
 
     private function registerUserListeners(Email $email): void {}
+
+    /**
+     * The queue connection this listener is pushed to. Null uses the app's default.
+     */
+    public function viaConnection(): ?string
+    {
+        return config('mailspy.queue_connection');
+    }
+
+    /**
+     * The queue this listener is pushed onto. Null uses the connection's default.
+     */
+    public function viaQueue(): ?string
+    {
+        return config('mailspy.queue');
+    }
 }

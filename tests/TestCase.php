@@ -27,10 +27,12 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
+    }
 
-        /*
-        $migration = include __DIR__.'/../database/migrations/create_mailspy_table.php.stub';
-        $migration->up();
-        */
+    protected function defineDatabaseMigrations()
+    {
+        foreach (glob(__DIR__.'/../database/migrations/*.php.stub') as $stub) {
+            (include $stub)->up();
+        }
     }
 }
