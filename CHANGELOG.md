@@ -2,13 +2,21 @@
 
 All notable changes to `mailspy` will be documented in this file.
 
+## 0.7.0 - 2026-12-15
+
+### What's Changed
+
+* Add `queue` and `queue_connection` config options so MailSpy's queued logging work (the job that saves senders, recipients, content and tags, and `LogSentEmailListener`) can run on a queue of your choosing. Both default to `null`, which keeps the current behavior. Set them with `MAILSPY_QUEUE` / `MAILSPY_QUEUE_CONNECTION`, or add the keys to a previously published `config/mailspy.php`.
+
+**Full Changelog**: https://github.com/modernmcguire/mailspy/compare/0.6.0...0.7.0
+
 ## 0.6.0 - 2026-01-19
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/modernmcguire/mailspy/pull/9
-* Bump aglipanci/laravel-pint-action from 2.4 to 2.6 by @dependabot[bot] in https://github.com/modernmcguire/mailspy/pull/11
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/modernmcguire/mailspy/pull/15
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/modernmcguire/mailspy/pull/9
+* Bump aglipanci/laravel-pint-action from 2.4 to 2.6 by @dependabot\[bot\] in https://github.com/modernmcguire/mailspy/pull/11
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/modernmcguire/mailspy/pull/15
 
 **Full Changelog**: https://github.com/modernmcguire/mailspy/compare/0.5.0...0.6.0
 
