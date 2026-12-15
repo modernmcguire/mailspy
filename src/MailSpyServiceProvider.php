@@ -4,6 +4,7 @@ namespace ModernMcGuire\MailSpy;
 
 use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Mail\Events\MessageSent;
+use Laravel\Horizon\HorizonServiceProvider;
 use ModernMcGuire\MailSpy\Listeners\LogSendingEmailListener;
 use ModernMcGuire\MailSpy\Listeners\LogSentEmailListener;
 use ModernMcGuire\MailSpy\Models\Email;
@@ -60,7 +61,7 @@ class MailSpyServiceProvider extends PackageServiceProvider
     public function packageRegistered()
     {
         // if running horizon, add this to the silenced jobs list
-        if (class_exists(\Laravel\Horizon\HorizonServiceProvider::class)) {
+        if (class_exists(HorizonServiceProvider::class)) {
             $silenced = $this->app['config']->get('horizon.silenced', []);
 
             $silenced = array_merge($silenced, [

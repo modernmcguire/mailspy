@@ -6,6 +6,8 @@ use Illuminate\Mail\Events\MessageSending;
 use ModernMcGuire\MailSpy\Models\Email;
 use Symfony\Component\Mailer\Header\TagHeader;
 use Symfony\Component\Mime\Email as SymfonyEmail;
+use Symfony\Component\Mime\Part\Multipart\AlternativePart;
+use Symfony\Component\Mime\Part\TextPart;
 
 class LogSendingEmailListener
 {
@@ -81,10 +83,10 @@ class LogSendingEmailListener
         $text = null;
 
         // Check if the Email body is multipart
-        if ($message->getBody() instanceof \Symfony\Component\Mime\Part\Multipart\AlternativePart) {
+        if ($message->getBody() instanceof AlternativePart) {
             $parts = $message->getBody()->getParts();
             foreach ($parts as $part) {
-                if ($part instanceof \Symfony\Component\Mime\Part\TextPart) {
+                if ($part instanceof TextPart) {
                     // Check the media type to distinguish between plain text and HTML
                     if ($part->getMediaType() === 'text' && $part->getMediaSubtype() === 'html') {
                         $htmlContent = $part->bodyToString();
@@ -97,7 +99,7 @@ class LogSendingEmailListener
                     }
                 }
             }
-        } elseif ($message->getBody() instanceof \Symfony\Component\Mime\Part\TextPart) {
+        } elseif ($message->getBody() instanceof TextPart) {
             // For emails with only one part, determine if it's text or HTML
             $part = $message->getBody();
             if ($part->getMediaType() === 'text' && $part->getMediaSubtype() === 'html') {
